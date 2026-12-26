@@ -1,38 +1,41 @@
 <h2>Syllabus</h2>
+<p>{{ .Params.course }} · {{ .Params.credits }} · <a href="{{ .Params.links.catalog }}">Duke course catalog</a></p>
 
-<h4>Instructors:</h4>
+<h4>Instructor</h4>
 
 {{ range .Params.contact }}
-<p>
-    {{ .name }} - <a href="{{ .email }}">{{ .email }}</a> 
-    {{ range .hours }}
-    <div style="padding-left: 1em">
-    Office hours:
-    <ul>
-      <li>
-        {{ .day }} {{ .time }} - {{ .loc }}
-      </li>
-    </ul>
-    </div>
-    {{ end }}
-</p>
+<p>{{ .name }} · <a href="mailto:{{ .email }}">{{ .email }}</a></p>
+{{ with .hours }}
+<p>Office hours</p>
+<ul>
+  {{ range . }}
+  <li>{{ .day }} {{ .time }} · {{ .loc }}</li>
+  {{ end }}
+</ul>
+{{ else }}
+<p>Office hours: {{ default "TBD" .hours_note }}</p>
+{{ end }}
 {{ end }}
 
+<h4>Class meetings</h4>
 
-
-<h4>Classroom:</h4> 
-
-<p>Lecture</p> 
+{{ with .Params.classroom.lecture }}
+<p>Lecture, section {{ .section }}</p>
 <ul>
-  <li>
-    Old Chemistry 116 - Wednesdays & Fridays, 10:05 - 11:20 am
-  </li>
+  <li>{{ .days }}, {{ .time }} · {{ .location }}</li>
+</ul>
+{{ end }}
+
+<p>Lab sections</p>
+<ul>
+{{ range .Params.classroom.labs }}
+  <li>{{ .section }} · {{ .days }}, {{ .time }} · {{ .location }}</li>
+{{ end }}
 </ul>
 
-<p>Labs</p> 
-<ul>
-  <li> Old Chemistry 116 - Tuesdays, 1:25 to 2:40 pm </li>
-</ul>
+<p>See <a href="{{ .Params.links.dukehub }}">DukeHub</a> for section listings and the
+<a href="{{ .Params.links.academic_calendar }}">Duke academic calendar</a>
+for university-wide dates.</p>
 
 <h4>Lectures & Lab:</h4>
 
@@ -45,9 +48,9 @@
 
 <p>You will be assigned larger programming tasks throughout the semester (roughly every two weeks). These assignments will be completed either in a team or individually. </p>
 
-<p>Students are expected to make use of the provided git repository on the course's github page as their central collaborative platform. Commits to this repository will be used as a metric (one of several) of each team member's relative contribution for each homework.</p>
+<p>Students are expected to make use of the course repositories on GitHub as their central collaborative platform. Commits to this repository will be used as a metric (one of several) of each team member's relative contribution for each homework.</p>
 
-<p> There will be a two midterms that you are expected to complete individually. Each project will ask you to complete a number of small programming tasks related to the material presented in the class. The exact structure and content of the projects will be discussed in more detail before they are assigned. You must attempt *both* projects in order to pass this class. </p>
+<p>You will complete two individual midterms with short programming tasks based on course material. We’ll share the format and dates in advance. You must attempt both midterms to pass the course.</p>
 
 <h4>Quizzes</h4>
 
@@ -72,19 +75,19 @@ excused or unexcused absences from lecture.</p>
 
 <h4>Course Announcements:</h4>
 
-<p> We will regularly send course announcements via email and Sakai, make sure to check one or the other of these regularly.</p>
+<p>Check Canvas and your Duke email regularly for course announcements.</p>
 
 
 <h4>Academic integrity:</h4>
 
-<p>Duke University is a community dedicated to scholarship, leadership, and service and to the principles of honesty, fairness, respect, and accountability. Citizens of this community commit to reflect upon and uphold these principles in all academic and non-academic endeavors, and to protect and promote a culture of integrity. Cheating on exams or plagiarism on homework assignments, lying about an illness or absence and other forms of academic dishonesty are a breach of trust with classmates and faculty, violate the Duke Community Standard, and will not be tolerated. Such incidences will result in a 0 grade for all parties involved. Additionally, there may be penalties to your final class grade along with being reported to the Undergraduate Conduct Board.</p>
+<p>Duke University is a community dedicated to scholarship, leadership, and service and to the principles of honesty, fairness, respect, and accountability. Citizens of this community commit to reflect upon and uphold these principles in all academic and non-academic endeavors, and to protect and promote a culture of integrity. Cheating on exams or plagiarism on homework assignments, lying about an illness or absence and other forms of academic dishonesty are a breach of trust with classmates and faculty, violate the Duke Community Standard, and will not be tolerated. Such incidences will result in a 0 grade for all parties involved. Academic misconduct may also affect your final course grade and be reported through Duke’s applicable academic integrity process.</p>
 
-<p>Please review the Academic Dishonesty policies here.</p>
+<p>Review <a href="{{ .Params.links.academic_integrity }}">Duke’s academic integrity guidance</a>.</p>
 
 <p>A note on sharing / reusing code - I am well aware that a huge volume of code is available on the web to solve any number of problems. Unless I explicitly tell you not to use something the course's policy is that you may make use of any online resources (e.g. StackOverflow) but you must explicitly cite where you obtained any code you directly use (or use as inspiration). Any recycled code that is discovered and is not explicitly cited will be treated as plagiarism. The one exception to this rule is that you may not directly share code with another team in this class, you are welcome to discuss the problems together and ask for advice, but you may not send or make use of code from another team.</p>
 
 <h4>Excused Absences:</h4>
-<p>Students who miss a class due to a scheduled varsity trip, religious holiday or short-term illness should fill out an online NOVAP, RHoliday or short-term illness form respectively. Note that these excused absences do not excuse you from assigned homework, it is your responsibility to make alternative arrangements to turn in any assignments in a timely fashion.</p>
+<p>Follow <a href="{{ .Params.links.missed_work }}">{{ .Params.links.missed_work_label }}</a> and contact the instructor to arrange any missed work.</p>
 
 <p>Those with a personal emergency or bereavement should speak with your director of graduate studies or your academic dean.</p>
 
@@ -100,26 +103,24 @@ excused or unexcused absences from lecture.</p>
 
 <h4>Assessment:</h4>
 
-<p>Your final mark will be comprised of the following. </p>
-
-<p>
-<table style="width: 200px; margin-left: 1em">
+<table>
 <thead>
     <tr class="header">
         <th>Assignment</th>
-        <th>Value</th>
+        <th>Format</th>
+        <th>Weight</th>
     </tr>
 </thead>
 <tbody>
 {{ range .Params.assignments }}
     <tr>
         <td>{{ .name }}</td>
+        <td>{{ .type }}</td>
         <td>{{ .value }}</td>
     </tr>
 {{ end }}
 </tbody>
 </table>
-</p>
 
 <p>The exact ranges for letter grades will be curved and cutoffs will be determined at the end of the semester. The more evidence there is that the class has mastered the material, the more generous the curve will be.</p>
 

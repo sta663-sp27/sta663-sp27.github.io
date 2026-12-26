@@ -1,19 +1,20 @@
-startdate: "2026-01-11"
+startdate: "2027-01-03"
 dateFormat: 'Mon, Jan 2'
 schedule:
 
-- week: 0
-  day: 4
+- week: 1
+  day: 3
+  lecture: "Duke follows a Monday schedule"
+  lab: true
 
-- week: 0
+- week: 1
+  day: 4
+  lecture: "First lecture"
+
+- week: 1
   day: 5
-  lecture: "<i>No lab</i>"
-  
-- week: 1
-  day: 2
-
-- week: 1
-  day: 4
+  lecture: "Lab (first meeting to be confirmed)"
+  lab: true
 
 - week: 2
   day: 2
@@ -21,11 +22,26 @@ schedule:
 - week: 2
   day: 4
 
+- week: 2
+  day: 5
+  lecture: "Lab"
+  lab: true
+
+- week: 3
+  day: 1
+  lecture: "Martin Luther King Jr. Day (no classes)"
+  lab: true
+
+- week: 3
+  day: 2
+
 - week: 3
   day: 4
 
 - week: 3
   day: 5
+  lecture: "Lab"
+  lab: true
 
 - week: 4
   day: 2
@@ -33,11 +49,21 @@ schedule:
 - week: 4
   day: 4
 
+- week: 4
+  day: 5
+  lecture: "Lab"
+  lab: true
+
 - week: 5
   day: 2
 
 - week: 5
   day: 4
+
+- week: 5
+  day: 5
+  lecture: "Lab"
+  lab: true
 
 - week: 6
   day: 2
@@ -45,11 +71,21 @@ schedule:
 - week: 6
   day: 4
 
+- week: 6
+  day: 5
+  lecture: "Lab"
+  lab: true
+
 - week: 7
   day: 2
 
 - week: 7
   day: 4
+
+- week: 7
+  day: 5
+  lecture: "Lab"
+  lab: true
 
 - week: 8
   day: 2
@@ -57,23 +93,34 @@ schedule:
 - week: 8
   day: 4
 
+- week: 8
+  day: 5
+  lecture: "Lab"
+  lab: true
+
 - week: 9
   day: 2
-  lecture: "<i>No lecture (Spring recess)</i>"
 
 - week: 9
   day: 4
-  lecture: "<i>No lecture (Spring recess)</i>"
 
 - week: 9
   day: 5
-  lecture: "<i>No lab sessions (Spring recess)</i>"
+  lecture: "Lab (spring recess begins at 7 p.m.)"
+  lab: true
 
 - week: 10
   day: 2
+  lecture: "No lecture (spring recess)"
 
 - week: 10
   day: 4
+  lecture: "No lecture (spring recess)"
+
+- week: 10
+  day: 5
+  lecture: "No lab (spring recess)"
+  lab: true
 
 - week: 11
   day: 2
@@ -81,21 +128,53 @@ schedule:
 - week: 11
   day: 4
 
+- week: 11
+  day: 5
+  lecture: "Lab"
+  lab: true
+
 - week: 12
   day: 2
 
 - week: 12
   day: 4
 
+- week: 12
+  day: 5
+  lecture: "Lab"
+  lab: true
+
 - week: 13
   day: 2
 
 - week: 13
   day: 4
+
+- week: 13
+  day: 5
+  lecture: "Lab"
+  lab: true
+
+- week: 13
+  day: 6
+  lecture: "Duke optional make-up day (no course meeting scheduled)"
+  lab: true
 
 - week: 14
   day: 2
 
-- week: 16
+- week: 14
+  day: 4
+
+- week: 14
+  day: 5
+  lecture: "Lab"
+  lab: true
+
+- week: 14
+  day: 6
+  lecture: "Duke optional make-up day (no course meeting scheduled)"
+  lab: true
+
+- week: 15
   day: 2
-  lecture: "<i>Final project due by 5 pm</i>"

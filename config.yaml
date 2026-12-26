@@ -15,8 +15,8 @@ menu:
   - name: Canvas
     pre: <i class="fas fa-chalkboard-teacher"></i>
     weight: 3
-    url: https://canvas.duke.edu/courses/72267
-  - name: Github
+    url: https://canvas.duke.edu/
+  - name: GitHub
     pre: <i class='fa fa-github fa-fw'></i>
     weight: 6
     url: https://github.com/sta663-sp27
@@ -27,7 +27,15 @@ menu:
 
 params:
   subtitle: "(Spring 2027)"
-  course: "Sta 663"
+  course: "STA 663L"
+  credits: "3 credits"
+  links:
+    catalog: https://stat.duke.edu/courses/statistical-computing-and-computation-0
+    dukehub: https://dukehub.duke.edu/
+    academic_calendar: https://registrar.duke.edu/2026-2027-academic-calendar/
+    academic_integrity: https://stat.duke.edu/academic-integrity-process-graduate-students
+    missed_work: https://policies.provost.duke.edu/docs/faculty-handbook-faculty-responsibilities-with-respect-to-students
+    missed_work_label: "Duke’s class attendance and missed work guidance"
   highlightjs: androidstudio
   highlightjs_extra_languages:
     - yaml
@@ -40,20 +48,32 @@ params:
   contact:
     - name: Dr. Colin Rundel
       email: colin.rundel@duke.edu
-      hours:
-      - loc: 204 Old Chemistry / Zoom
-        day: Thursdays,
-        time: 12 to 1 pm
+      hours_note: TBD
   assignments:
     - name: Homework
-      type: Team
+      type: Team or individual
       value: 30%
     - name: Midterms
+      type: Individual
       value: 40%
-    - name: Project
+    - name: Final project
+      type: Groups of 1–5
       value: 10%
     - name: Quizzes
+      type: Individual
       value: 20%
+
+  classroom:
+    lecture:
+      section: "001"
+      location: Old Chemistry 116
+      days: Tuesdays and Thursdays
+      time: 10:05–11:20 a.m.
+    labs:
+      - section: "01L"
+        location: Old Chemistry 116
+        days: Fridays
+        time: 10:05–11:20 a.m.
 
 module:
   mounts:
