@@ -1,0 +1,105 @@
+startdate: "2026-01-11"
+dateFormat: 'Mon, Jan 2'
+schedule:
+
+- week: 0
+  day: 4
+
+- week: 0
+  day: 5
+  lecture: "<i>No lab</i>"
+  
+- week: 1
+  day: 2
+
+- week: 1
+  day: 4
+
+- week: 2
+  day: 2
+
+- week: 2
+  day: 4
+
+- week: 3
+  day: 2
+  lecture: "<i>No class (snow)</i>"
+
+- week: 3
+  day: 4
+
+- week: 3
+  day: 5
+
+- week: 4
+  day: 2
+
+- week: 4
+  day: 4
+
+- week: 5
+  day: 2
+
+- week: 5
+  day: 4
+
+- week: 6
+  day: 2
+
+- week: 6
+  day: 4
+
+- week: 7
+  day: 2
+
+- week: 7
+  day: 4
+
+- week: 8
+  day: 2
+
+- week: 8
+  day: 4
+
+- week: 9
+  day: 2
+  lecture: "<i>No lecture (Spring recess)</i>"
+
+- week: 9
+  day: 4
+  lecture: "<i>No lecture (Spring recess)</i>"
+
+- week: 9
+  day: 5
+  lecture: "<i>No lab sessions (Spring recess)</i>"
+
+- week: 10
+  day: 2
+
+- week: 10
+  day: 4
+
+- week: 11
+  day: 2
+
+- week: 11
+  day: 4
+
+- week: 12
+  day: 2
+
+- week: 12
+  day: 4
+
+- week: 13
+  day: 2
+
+- week: 13
+  day: 4
+
+- week: 14
+  day: 2
+
+- week: 16
+  day: 2
+  lecture: "<i>Final project due by 5 pm</i>"
