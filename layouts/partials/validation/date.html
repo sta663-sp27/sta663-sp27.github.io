@@ -1,0 +1,4 @@
+{{- $parsed := try (time.AsTime .date) -}}
+{{- if or $parsed.Err (ne (printf "%v" .date) ($parsed.Value.Format "2006-01-02")) -}}
+  {{- errorf "%s needs a valid YYYY-MM-DD date, got %v" .field .date -}}
+{{- end -}}

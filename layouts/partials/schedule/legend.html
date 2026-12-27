@@ -1,0 +1,25 @@
+{{ range .tracks }}
+  <div hidden class="hw-tip" id="details-{{ .id }}" role="tooltip" style="--hw: {{ .color }}">
+    {{ if .milestones }}
+    <strong>{{ .id }}</strong>
+    <dl>
+      {{ range .milestones }}
+        <dt>{{ .project }}</dt><dd>{{ dateFormat "Mon, Jan 2" .date }}</dd>
+      {{ end }}
+    </dl>
+    {{ else }}
+    <div><strong>{{ .id }}</strong> {{ .days }} calendar days</div>
+    <dl>
+      <dt>Assigned</dt><dd>{{ dateFormat "Mon, Jan 2" .release }}</dd>
+      <dt>Due</dt><dd>{{ dateFormat "Mon, Jan 2" .due }}{{ with $.dueTime }} at {{ . }}{{ end }}</dd>
+      <dt>Labs</dt><dd>{{ delimit .labs ", " }}</dd>
+      <dt>{{ .assessment.name }}</dt><dd>{{ dateFormat "Mon, Jan 2" .assessment.date }}{{ with .assessment.when }} · {{ . }}{{ end }}</dd>
+    </dl>
+    {{ end }}
+  </div>
+{{ end }}
+<div class="hw-symbols">
+  <span><i class="hw-mark hw-assigned"></i>Assigned</span>
+  <span><i class="hw-mark hw-due"></i>Due</span>
+  <span><i class="hw-mark hw-exam"></i>Exam</span>
+</div>

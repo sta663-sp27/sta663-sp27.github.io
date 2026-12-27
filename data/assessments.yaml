@@ -1,0 +1,54 @@
+homework_due_time: "11:59 p.m."
+homework:
+  - id: HW1
+    topic: Predictive modeling
+    track: 1
+    color: "#012169"
+    exam: 1
+    labs: [1]
+    release: "2027-01-12"
+    due: "2027-01-21"
+  - id: HW2
+    topic: MLOps
+    track: 2
+    color: "#0577B1"
+    exam: 1
+    labs: [2, 3]
+    release: "2027-01-21"
+    due: "2027-01-31"
+  - id: HW3
+    topic: Bayesian modeling and MCMC
+    track: 1
+    color: "#C84E00"
+    exam: 2
+    labs: [4, 5]
+    release: "2027-02-04"
+    due: "2027-02-15"
+  - id: HW4
+    topic: Optimization
+    track: 2
+    color: "#1D6363"
+    exam: 2
+    labs: [6]
+    release: "2027-02-16"
+    due: "2027-02-25"
+  - id: HW5
+    topic: Neural networks
+    track: 3
+    color: "#79449A"
+    exam: 2
+    labs: [7]
+    release: "2027-02-25"
+    due: "2027-03-04"
+
+exams:
+  - name: Exam 1
+    weight: 17.5
+    topics: Predictive modeling and MLOps
+    date: "2027-02-02"
+    when: during lecture
+  - name: Exam 2
+    weight: 17.5
+    topics: Bayesian modeling and MCMC, optimization, and neural networks
+    date: "2027-03-16"
+    when: during lecture

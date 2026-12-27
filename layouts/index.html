@@ -1,37 +1,23 @@
+{{- partial "validation/check.html" . -}}
 <!DOCTYPE html>
 <html lang="en">
-
 {{ partial "head.html" . }}
-
 <body>
-<div id="layout">
-
+  <a class="skip-link" href="#main">Skip to course content</a>
   {{ partial "menu.html" . }}
 
-  <div id="main">
-    
+  <main id="main" tabindex="-1">
     <div class="content" id="content">
-      <div class="wrapper">
-          
-        {{ range $section := .Site.Params.sections }}
-          <section class="{{ $section }}", id="{{ $section }}">
+      {{ range $section := .Site.Params.sections }}
+        <section class="{{ $section }}" id="{{ $section }}">
           {{ partial $section $.Site }}
-          </section>
-        {{ end }}
-    
-      </div>
+        </section>
+      {{ end }}
     </div>
+  </main>
 
-  </div>
-</div>
-
-<div style="text-align: center">
-  <small>
-    {{ .Site.Copyright | safeHTML }}
-  </small>
-</div>
-
-<br/>
-
+  <footer>
+    <small>{{ .Site.Copyright | safeHTML }}</small>
+  </footer>
 </body>
 </html>

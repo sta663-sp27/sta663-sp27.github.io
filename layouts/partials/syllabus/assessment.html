@@ -1,0 +1,21 @@
+<table class="assessment-table" aria-label="{{ .title }}">
+  <thead>
+    <tr>
+      {{ range .columns }}<th scope="col">{{ . }}</th>{{ end }}
+    </tr>
+  </thead>
+  <tbody>
+    {{ range hugo.Data.syllabus.assignments }}
+      {{ $value := .value }}
+      {{ if eq .value_from "exams" }}
+        {{ $total := partial "validation/exam-weight.html" hugo.Data.assessments.exams }}
+        {{ $value = printf "%g%%" $total }}
+      {{ end }}
+      <tr>
+        <th scope="row">{{ .name }}</th>
+        <td>{{ .type }}</td>
+        <td>{{ $value }}</td>
+      </tr>
+    {{ end }}
+  </tbody>
+</table>

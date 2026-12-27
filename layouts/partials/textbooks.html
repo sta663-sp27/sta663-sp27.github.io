@@ -1,3 +1,15 @@
-<h2>Textbooks</h2>
+{{- with hugo.Data.resources -}}
+<h2>{{ .title }}</h2>
 
-<p>There are no required textbooks for this course, see the suggested readings for each lecture.</p>
+{{ with .intro }}<p>{{ . }}</p>{{ end }}
+
+{{ with .items }}
+<ul>
+  {{ range . -}}
+  <li>
+    <a href="{{ .url }}">{{ .title }}</a>{{ with .description }} - {{ . }}{{ end }}
+  </li>
+  {{ end -}}
+</ul>
+{{ end }}
+{{- end }}

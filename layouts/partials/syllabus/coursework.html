@@ -1,0 +1,14 @@
+{{ with hugo.Data.assessments.homework }}
+  {{ partial "syllabus/homework-table.html" $ }}
+  {{ with $.collaboration }}{{ partial "syllabus/text.html" . }}{{ end }}
+{{ end }}
+{{ with hugo.Data.assessments.exams }}
+  {{ $policy := $.exam_policy }}
+  {{ if and (eq (len .) 1) $.single_exam_policy }}{{ $policy = $.single_exam_policy }}{{ end }}
+  {{ with $policy }}{{ partial "syllabus/text.html" . }}{{ end }}
+  <ul>
+    {{ range . }}
+      <li>{{ .name }} ({{ .weight }}%) on <time datetime="{{ .date }}">{{ dateFormat $.exam_date_format .date }}</time>{{ with .when }}, {{ . }}{{ end }}{{ with .topics }}<br>{{ . }}{{ end }}</li>
+    {{ end }}
+  </ul>
+{{ end }}

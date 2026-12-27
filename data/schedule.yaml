@@ -2,179 +2,196 @@ startdate: "2027-01-03"
 dateFormat: 'Mon, Jan 2'
 schedule:
 
+- week: 0
+  day: 4
+  lecture: "Course introduction"
+
+- week: 0
+  day: 5
+  lecture: "No lab"
+  no_meeting: true
+
 - week: 1
-  day: 3
-  lecture: "Duke follows a Monday schedule"
-  lab: true
+  day: 2
+  homework: [HW1]
+  lecture: "Baselines, held-out data, and scikit-learn pipelines"
 
 - week: 1
   day: 4
-  lecture: "First lecture"
+  homework: [HW1]
+  lecture: "Preprocessing with tidymodels recipes and workflows"
 
 - week: 1
   day: 5
-  lecture: "Lab (first meeting to be confirmed)"
   lab: true
 
 - week: 2
   day: 2
+  homework: [HW1]
+  lecture: "Tuning, model selection, and test error"
 
 - week: 2
   day: 4
+  homework: [HW2]
+  lecture: "MLOps and prediction APIs with FastAPI"
 
 - week: 2
   day: 5
-  lecture: "Lab"
-  lab: true
-
-- week: 3
-  day: 1
-  lecture: "Martin Luther King Jr. Day (no classes)"
   lab: true
 
 - week: 3
   day: 2
+  homework: [HW2]
+  lecture: "Serve a tidymodels workflow with plumber2"
 
 - week: 3
   day: 4
+  homework: [HW2]
+  lecture: "Docker images and reproducible inference"
 
 - week: 3
   day: 5
-  lecture: "Lab"
   lab: true
 
 - week: 4
-  day: 2
-
-- week: 4
   day: 4
+  homework: [HW3]
+  lecture: "Bayesian models and posterior simulation"
 
 - week: 4
   day: 5
-  lecture: "Lab"
   lab: true
 
 - week: 5
   day: 2
+  homework: [HW3]
+  lecture: "MCMC for hierarchical models in PyMC"
 
 - week: 5
   day: 4
+  homework: [HW3]
+  lecture: "Chain diagnostics and posterior predictive checks"
 
 - week: 5
   day: 5
-  lecture: "Lab"
   lab: true
 
 - week: 6
   day: 2
+  homework: [HW4]
+  lecture: "Likelihoods, gradients, and curvature"
 
 - week: 6
   day: 4
+  homework: [HW4]
+  lecture: "Newton’s method and line search"
 
 - week: 6
   day: 5
-  lecture: "Lab"
   lab: true
 
 - week: 7
   day: 2
+  homework: [HW4]
+  lecture: "Stochastic gradients and learning rates"
 
 - week: 7
   day: 4
+  homework: [HW5]
+  lecture: "Neural networks and backpropagation"
 
 - week: 7
   day: 5
-  lecture: "Lab"
   lab: true
 
 - week: 8
   day: 2
+  homework: [HW5]
+  lecture: "Minibatches and adaptive optimization"
 
 - week: 8
   day: 4
+  homework: [HW5]
+  lecture: "Regularization and validation curves"
 
 - week: 8
   day: 5
-  lecture: "Lab"
   lab: true
 
 - week: 9
-  day: 2
-
-- week: 9
-  day: 4
-
-- week: 9
-  day: 5
-  lecture: "Lab (spring recess begins at 7 p.m.)"
-  lab: true
-
-- week: 10
   day: 2
   lecture: "No lecture (spring recess)"
+  no_meeting: true
 
-- week: 10
+- week: 9
   day: 4
   lecture: "No lecture (spring recess)"
+  no_meeting: true
 
-- week: 10
+- week: 9
   day: 5
   lecture: "No lab (spring recess)"
+  no_meeting: true
+
+- week: 10
+  day: 4
+  project: Kickoff
+  lecture: "TBD"
+
+- week: 10
+  day: 5
   lab: true
 
 - week: 11
   day: 2
+  notice: true
+  project: Round 1 · Group A
+  lecture: "Progress talks 1 · Group A"
 
 - week: 11
   day: 4
+  notice: true
+  project: Round 1 · Group B
+  lecture: "Progress talks 1 · Group B"
 
 - week: 11
   day: 5
-  lecture: "Lab"
   lab: true
 
 - week: 12
   day: 2
+  lecture: "TBD"
 
 - week: 12
   day: 4
+  lecture: "TBD"
 
 - week: 12
   day: 5
-  lecture: "Lab"
   lab: true
 
 - week: 13
   day: 2
+  notice: true
+  project: Round 2 · Group A
+  lecture: "Progress talks 2 · Group A"
 
 - week: 13
   day: 4
+  notice: true
+  project: Round 2 · Group B
+  lecture: "Progress talks 2 · Group B"
 
 - week: 13
   day: 5
-  lecture: "Lab"
-  lab: true
-
-- week: 13
-  day: 6
-  lecture: "Duke optional make-up day (no course meeting scheduled)"
   lab: true
 
 - week: 14
   day: 2
+  lecture: "TBD"
 
-- week: 14
-  day: 4
-
-- week: 14
-  day: 5
-  lecture: "Lab"
-  lab: true
-
-- week: 14
-  day: 6
-  lecture: "Duke optional make-up day (no course meeting scheduled)"
-  lab: true
-
-- week: 15
-  day: 2
+- week: 16
+  day: 3
+  notice: true
+  project: Final presentations
+  lecture: "Final project presentations · All teams · 9 a.m.–noon"

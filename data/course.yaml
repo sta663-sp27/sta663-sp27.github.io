@@ -1,0 +1,27 @@
+semester: "Spring 2027"
+code: "STA 663L"
+credits: "3 credits"
+links:
+  catalog: https://stat.duke.edu/courses/statistical-computing-and-computation-0
+  dukehub: https://dukehub.duke.edu/
+  exam_schedule: https://registrar.duke.edu/calendars-key-dates/exam-schedules/
+  academic_calendar: https://registrar.duke.edu/2026-2027-academic-calendar/
+  academic_integrity: https://stat.duke.edu/academic-integrity-process-graduate-students
+  missed_work: https://policies.provost.duke.edu/docs/faculty-handbook-faculty-responsibilities-with-respect-to-students
+
+contact:
+  - name: Dr. Colin Rundel
+    email: colin.rundel@duke.edu
+    hours_note: TBD
+
+classroom:
+  lecture:
+    section: "001"
+    location: Old Chemistry 116
+    days: Tuesdays and Thursdays
+    time: 10:05–11:20 a.m.
+  labs:
+    - section: "01L"
+      location: Old Chemistry 116
+      days: Fridays
+      time: 10:05–11:20 a.m.

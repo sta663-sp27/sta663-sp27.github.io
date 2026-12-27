@@ -1,0 +1,79 @@
+{{- $start := time hugo.Data.schedule.startdate -}}
+{{- $rows := dict -}}
+{{- range hugo.Data.schedule.schedule -}}
+  {{- $offset := add (mul (int .week) 7) (int .day) -}}
+  {{- $date := ($start.AddDate 0 0 (int $offset)).Format "2006-01-02" -}}
+  {{- if isset $rows $date }}{{ errorf "Duplicate meeting date %s. Check data/schedule.yaml and data/assessments.yaml" $date }}{{ end -}}
+  {{- $rows = merge $rows (dict $date (merge . (dict "date" $date))) -}}
+{{- end -}}
+
+{{- /* Exam dates and homework milestones may fall outside the regular meetings. */ -}}
+{{- range .exams -}}
+  {{- if isset $rows .date }}{{ errorf "Duplicate meeting date %s. Check data/schedule.yaml and data/assessments.yaml" .date }}{{ end -}}
+  {{- $rows = merge $rows (dict .date (dict "date" .date "exam" .)) -}}
+{{- end -}}
+{{- range .homework -}}
+  {{- range slice .release .due -}}
+    {{- if not (isset $rows .) -}}
+      {{- $rows = merge $rows (dict . (dict "date" . "notice" true "lecture" "Homework")) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $meetings := slice -}}
+{{- $lab := 0 -}}
+{{- range sort $rows "date" -}}
+  {{- $week := div (int ((time .date).Sub $start).Hours) 168 -}}
+  {{- $related := .homework | default slice -}}
+  {{- if .project }}{{ $related = $related | append "Project" }}{{ end -}}
+  {{- if .lab -}}
+    {{- $lab = add $lab 1 -}}
+    {{- range $.homework -}}
+      {{- if in .labs $lab }}{{ $related = $related | append .id }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $meetings = $meetings | append (merge . (dict "week" $week "labNumber" $lab "related" $related)) -}}
+{{- end -}}
+
+{{- $tracks := slice -}}
+{{- $width := 0 -}}
+{{- range .homework -}}
+  {{- $hw := . -}}
+  {{- $exam := index $.exams (sub (int .exam) 1) -}}
+  {{- if not $exam }}{{ errorf "%s references missing exam %v" .id .exam }}{{ end -}}
+  {{- $first := .release -}}
+  {{- $last := .due -}}
+  {{- if lt $exam.date $first }}{{ $first = $exam.date }}{{ end -}}
+  {{- if gt $exam.date $last }}{{ $last = $exam.date }}{{ end -}}
+  {{- range $meetings -}}
+    {{- if in .related $hw.id -}}
+      {{- if lt .date $first }}{{ $first = .date }}{{ end -}}
+      {{- if gt .date $last }}{{ $last = .date }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if gt .release .due -}}
+    {{- errorf "Release follows deadline for %s" .id -}}
+  {{- end -}}
+  {{- $lane := int .track -}}
+  {{- range $tracks -}}
+    {{- if and (eq .lane $lane) (le .first $last) (ge .last $first) -}}
+      {{- errorf "%s and %s overlap on homework track %d" .id $hw.id $lane -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $width = math.Max $width $lane -}}
+  {{- $days := add 1 (div (int ((time .due).Sub (time .release)).Hours) 24) -}}
+  {{- $tracks = $tracks | append (merge . (dict "lane" $lane "first" $first "last" $last "assessment" $exam "days" $days)) -}}
+{{- end -}}
+{{- $milestones := where $meetings "project" "!=" nil -}}
+{{- with $milestones -}}
+  {{- $first := (index . 0).date -}}
+  {{- $last := (index (last 1 .) 0).date -}}
+  {{- $width = math.Max 1 $width -}}
+  {{- $center := div (add (int $width) 1) 2 -}}
+  {{- range where $tracks "lane" $center -}}
+    {{- if and (le .first $last) (ge .last $first) }}{{ errorf "Project overlaps %s on track %d" .id $center }}{{ end -}}
+  {{- end -}}
+  {{- $tracks = $tracks | append (dict "id" "Project" "color" "#AA315D" "lane" $center
+      "first" $first "release" $first "last" $last "due" $last "milestones" .) -}}
+{{- end -}}
+{{- return (dict "rows" $meetings "tracks" $tracks "width" (int $width)) -}}

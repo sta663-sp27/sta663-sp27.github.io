@@ -1,0 +1,14 @@
+{{ with hugo.Data.course.classroom.lecture }}
+  <p>{{ $.lecture_label }} {{ .section }}</p>
+  <ul>
+    <li>{{ .days }}, {{ .time }} · {{ .location }}</li>
+  </ul>
+{{ end }}
+{{ with hugo.Data.course.classroom.labs }}
+  <p>{{ $.labs_label }}</p>
+  <ul>
+    {{ range . }}
+      <li>{{ .section }} · {{ .days }}, {{ .time }} · {{ .location }}</li>
+    {{ end }}
+  </ul>
+{{ end }}

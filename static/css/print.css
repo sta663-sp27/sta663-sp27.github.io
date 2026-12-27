@@ -1,0 +1,50 @@
+@page { margin: 0.5in; }
+
+body { color: black; font-size: 10pt; }
+.home-menu {
+  display: block;
+  position: static;
+  background: none;
+  color: black;
+  box-shadow: none;
+}
+.home-menu h1, .home-menu a, #main, .content, section { padding: 0; }
+.home-menu h1 { font-weight: bold; }
+.home-menu ul, .skip-link, .hw-symbols, .hw-tip, .hw-lane,
+.schedule-slide, .mobile-week { display: none; }
+.content { line-height: 1.3; margin: 0; }
+h2 { margin: .6em 0; }
+h2, h3, caption, tr:has(th[scope="col"]) { break-after: avoid; }
+tr, li, .homework-table, .assessment-table { break-inside: avoid; }
+p { orphans: 3; widows: 3; }
+section p, section ul { font-size: 10pt; line-height: 1.35; }
+section p { padding: 0; margin: .55em 0; }
+section h3 { margin-top: 1em; }
+#syllabus { break-before: page; }
+
+.schedule-tbl {
+  padding: 0;
+  overflow: visible;
+  border: none;
+  box-shadow: none;
+}
+.schedule-tbl th, .schedule-tbl td {
+  padding: 1.25px 4px;
+  font-size: 9pt;
+  line-height: 1.16;
+  border-bottom-color: #ccc;
+}
+.schedule-tbl .schedule-title { min-width: 0; }
+.schedule-tbl .schedule-week, .schedule-tbl .schedule-date { font-size: 9pt; }
+.schedule-tbl .schedule-readings ul { font-size: 8pt; }
+.hw-note::before { content: "· "; }
+.hw-note, .hw-badge {
+  display: inline-block;
+  margin-left: .5em;
+  font-size: 8pt;
+  font-weight: bold;
+  color: black;
+  border: none;
+  padding: 0;
+}
+footer { margin-top: 1em; }

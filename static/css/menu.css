@@ -1,47 +1,94 @@
 .home-menu {
-    padding: 0em;
-    text-align: center;
-    box-shadow: 0 1px 1px rgba(0,0,0, 0.10);
-    vertical-align: middle;
-    background: #385D6F;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #385d6f;
+  box-shadow: 0 1px 1px rgb(0 0 0 / 10%);
+  color: white;
 }
 
-.pure-menu.pure-menu-fixed {
-    border-bottom: none;
-    z-index: 4;
+.home-menu h1, .home-menu ul {
+  margin: 0;
+  padding: var(--space);
+  font: inherit;
 }
 
-.home-menu div,
 .home-menu ul {
-    color: white;
-    padding: 10px;
-    text-transform: none;
+  display: flex;
+  list-style: none;
 }
 
 .home-menu #class {
-    display: inline-block; 
-    font-size: 0.9em;
+  display: inline-block;
+  font-size: .9em;
+  text-align: center;
+  vertical-align: middle;
+  margin-inline-end: .4rem;
+}
+
+.home-menu #semester { font-size: .75em; }
+
+.home-menu a {
+  color: inherit;
+  padding: var(--space);
+  white-space: nowrap;
+}
+
+.home-menu li a {
+  display: flex;
+  gap: .45rem;
+  align-items: center;
+}
+
+.home-menu svg {
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.home-menu a:hover, .home-menu a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.home-menu a:focus-visible { outline-color: white; }
+
+@media (min-width: 54.01rem) {
+  section[id], main a { scroll-margin-top: 4rem; }
+}
+
+@media (max-width: 66rem) {
+  .home-menu li a { padding-inline: .4rem; }
+  .home-menu svg { display: none; }
+}
+
+@media (max-width: 54rem) {
+  .home-menu {
+    position: static;
+    flex-direction: column;
+  }
+
+  .home-menu h1 a {
+    display: flex;
+    flex-direction: column;
     text-align: center;
-    vertical-align: middle;
-}
+    white-space: normal;
+    gap: .3rem;
+  }
 
-.home-menu #semester {
-    font-size: 0.75em;
-}
+  .home-menu ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0 0 .4rem;
+    font-size: .9rem;
+  }
 
-.home-menu a,
-.home-menu a:visited {
-    color: #FFFFFF  ;
-    padding: 10px 10px;
+  .home-menu li a { padding: .55rem .35rem; }
 }
-
-.home-menu li a:hover,
-.home-menu li a:focus {
-    background: none;
-    border: none;
-    color: #AECFE5;
-}
-

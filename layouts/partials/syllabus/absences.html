@@ -1,0 +1,4 @@
+{{ if eq (len (hugo.Data.assessments.exams | default slice)) 3 }}
+  {{ with .three_exam_policy }}{{ partial "syllabus/text.html" . }}{{ end }}
+{{ end }}
+{{ with .quiz_policy }}{{ partial "syllabus/text.html" . }}{{ end }}

@@ -1,0 +1,20 @@
+{{- $text := . -}}
+{{- if in $text "{exam_count}" -}}
+{{- $count := len (hugo.Data.assessments.exams | default slice) -}}
+{{- $words := slice "zero" "one" "two" "three" "four" "five" "six" "seven" "eight" "nine" -}}
+{{- $label := string $count -}}
+{{- if lt $count (len $words) }}{{ $label = index $words $count }}{{ end -}}
+{{- $text = replace $text "{exam_count}" $label -}}
+{{- end -}}
+{{- range $key, $value := hugo.Data.syllabus.values -}}
+  {{- $text = replace $text (printf "{%s}" $key) (string $value) -}}
+{{- end -}}
+{{- range findRE "[{][a-z_][a-z0-9_]*[}]" $text -}}
+  {{- errorf "Unknown syllabus value %s in data/syllabus.yaml" . -}}
+{{- end -}}
+{{- /* Supply shared URLs as Markdown reference definitions. */ -}}
+{{- $text = print $text "\n\n" -}}
+{{- range $key, $url := hugo.Data.course.links -}}
+  {{- $text = printf "%s[%s]: %s\n" $text $key $url -}}
+{{- end -}}
+{{- site.Home.RenderString (dict "display" "block") $text -}}

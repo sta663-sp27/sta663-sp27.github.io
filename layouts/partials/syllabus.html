@@ -1,126 +1,19 @@
-<h2>Syllabus</h2>
-<p>{{ .Params.course }} · {{ .Params.credits }} · <a href="{{ .Params.links.catalog }}">Duke course catalog</a></p>
+{{ $syllabus := hugo.Data.syllabus }}
+{{ $courseNumber := int (index (findRE "[0-9]+" hugo.Data.course.code 1) 0) }}
+{{ $level := cond (lt $courseNumber (int $syllabus.graduate_minimum)) "undergraduate" "graduate" }}
 
-<h4>Instructor</h4>
-
-{{ range .Params.contact }}
-<p>{{ .name }} · <a href="mailto:{{ .email }}">{{ .email }}</a></p>
-{{ with .hours }}
-<p>Office hours</p>
-<ul>
-  {{ range . }}
-  <li>{{ .day }} {{ .time }} · {{ .loc }}</li>
+<h2>{{ $syllabus.title }}</h2>
+{{ with hugo.Data.course }}
+  <p>{{ .code }} · {{ .credits }} · <a href="{{ .links.catalog }}">Duke course catalog</a></p>
+{{ end }}
+{{ range $syllabus.sections }}
+  {{ $text := default .text (index . $level) }}
+  {{ if or $text .kind .after }}
+    {{ with .title }}<h3>{{ . }}</h3>{{ end }}
+    {{ with $text }}{{ partial "syllabus/text.html" . }}{{ end }}
+    {{ if .kind }}
+      {{ partial (printf "syllabus/%s.html" .kind) . }}
+    {{ end }}
+    {{ with .after }}{{ partial "syllabus/text.html" . }}{{ end }}
   {{ end }}
-</ul>
-{{ else }}
-<p>Office hours: {{ default "TBD" .hours_note }}</p>
 {{ end }}
-{{ end }}
-
-<h4>Class meetings</h4>
-
-{{ with .Params.classroom.lecture }}
-<p>Lecture, section {{ .section }}</p>
-<ul>
-  <li>{{ .days }}, {{ .time }} · {{ .location }}</li>
-</ul>
-{{ end }}
-
-<p>Lab sections</p>
-<ul>
-{{ range .Params.classroom.labs }}
-  <li>{{ .section }} · {{ .days }}, {{ .time }} · {{ .location }}</li>
-{{ end }}
-</ul>
-
-<p>See <a href="{{ .Params.links.dukehub }}">DukeHub</a> for section listings and the
-<a href="{{ .Params.links.academic_calendar }}">Duke academic calendar</a>
-for university-wide dates.</p>
-
-<h4>Lectures & Lab:</h4>
-
-<p>The goal of both the lectures and the labs is for them to be as interactive as possible. My role as instructor is to introduce you new tools and techniques, but it is up to you to take them and make use of them. Programming is a skill that is best learned by doing, so as much as possible you will be working on a variety of tasks and activities throughout each lecture / lab. Attendance will not be taken during class but you are expected to attend all lecture and lab sessions and meaningfully contribute to in-class exercises and homework assignments.
-</p>
-
-
-
-<h4>Homework and Exams:</h4>
-
-<p>You will be assigned larger programming tasks throughout the semester (roughly every two weeks). These assignments will be completed either in a team or individually. </p>
-
-<p>Students are expected to make use of the course repositories on GitHub as their central collaborative platform. Commits to this repository will be used as a metric (one of several) of each team member's relative contribution for each homework.</p>
-
-<p>You will complete two individual midterms with short programming tasks based on course material. We’ll share the format and dates in advance. You must attempt both midterms to pass the course.</p>
-
-<h4>Quizzes</h4>
-
-<p> There will be a number of short quizzes throughout the semester that will cover material from the lectures. 
-These quizzes will be completed individually in lecture using pen and paper and without using notes or other reference materials. </p>
-
-<p> There will be 10-15 quizzes given randomly throughout the semester with an approximate cadence of 1 per week, however there may
-be some weeks with two quizzes. Quiz grades will be partially based on attendance (turning in the quiz) and partially based on correctness. 
-Your 3-5 lowest quiz grades will be dropped when calculating your final course grade. This policy is meant to cover any quizzes you might miss for any 
-excused or unexcused absences from lecture.</p>
-
-
-<h4>Final Project:</h4>
-
-<p>You will form your own team of 1-5 students and will be responsible for the completion of an open ended final project for this course, the goal of which is to tackle an "interesting" problem using the tools and techniques covered in this class. Additional details on the project will be provided as the course progresses. You must complete a final project in order to pass this course.</p>
-
-
-<h4>Teams:</h4>
-
-<p> For all of the team based assignments in this class you will be randomly assigned to teams of 3 or 4 students - these teams will change after each assignment. You will work in these teams during your scheduled labs. For team based assignments, all team members are expected to contribute equally to the completion of each assignment and you will be asked to evaluate your team members after each assignment is due. Failure to adequately contribute to an assignment will result in a penalty to your mark relative to the team's overall mark.</p>
-
-
-<h4>Course Announcements:</h4>
-
-<p>Check Canvas and your Duke email regularly for course announcements.</p>
-
-
-<h4>Academic integrity:</h4>
-
-<p>Duke University is a community dedicated to scholarship, leadership, and service and to the principles of honesty, fairness, respect, and accountability. Citizens of this community commit to reflect upon and uphold these principles in all academic and non-academic endeavors, and to protect and promote a culture of integrity. Cheating on exams or plagiarism on homework assignments, lying about an illness or absence and other forms of academic dishonesty are a breach of trust with classmates and faculty, violate the Duke Community Standard, and will not be tolerated. Such incidences will result in a 0 grade for all parties involved. Academic misconduct may also affect your final course grade and be reported through Duke’s applicable academic integrity process.</p>
-
-<p>Review <a href="{{ .Params.links.academic_integrity }}">Duke’s academic integrity guidance</a>.</p>
-
-<p>A note on sharing / reusing code - I am well aware that a huge volume of code is available on the web to solve any number of problems. Unless I explicitly tell you not to use something the course's policy is that you may make use of any online resources (e.g. StackOverflow) but you must explicitly cite where you obtained any code you directly use (or use as inspiration). Any recycled code that is discovered and is not explicitly cited will be treated as plagiarism. The one exception to this rule is that you may not directly share code with another team in this class, you are welcome to discuss the problems together and ask for advice, but you may not send or make use of code from another team.</p>
-
-<h4>Excused Absences:</h4>
-<p>Follow <a href="{{ .Params.links.missed_work }}">{{ .Params.links.missed_work_label }}</a> and contact the instructor to arrange any missed work.</p>
-
-<p>Those with a personal emergency or bereavement should speak with your director of graduate studies or your academic dean.</p>
-
-
-
-<h4>Late work policy:</h4>
-
-<ul>
-<li>late, but same day: -10%</li>
-<li>late, next day: -20%</li>
-<li>2 days or later: no credit</li>
-</ul>
-
-<h4>Assessment:</h4>
-
-<table>
-<thead>
-    <tr class="header">
-        <th>Assignment</th>
-        <th>Format</th>
-        <th>Weight</th>
-    </tr>
-</thead>
-<tbody>
-{{ range .Params.assignments }}
-    <tr>
-        <td>{{ .name }}</td>
-        <td>{{ .type }}</td>
-        <td>{{ .value }}</td>
-    </tr>
-{{ end }}
-</tbody>
-</table>
-
-<p>The exact ranges for letter grades will be curved and cutoffs will be determined at the end of the semester. The more evidence there is that the class has mastered the material, the more generous the curve will be.</p>
-

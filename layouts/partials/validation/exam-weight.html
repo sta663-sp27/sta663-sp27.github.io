@@ -1,0 +1,9 @@
+{{- $total := 0.0 -}}
+{{- range . -}}
+  {{- if not (findRE "^[0-9]+([.][0-9]+)?$" (printf "%v" .weight)) -}}
+    {{- errorf "data/assessments.yaml: %s needs a nonnegative numeric weight" .name -}}
+  {{- else -}}
+    {{- $total = add $total (float .weight) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $total -}}

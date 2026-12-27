@@ -1,32 +1,32 @@
 SLIDE_QMD_FILES := $(wildcard static/slides/*.qmd)
-SLIDE_HTML_FILES  := $(subst qmd,html,$(SLIDE_QMD_FILES))
-SLIDE_PDF_FILES  := $(subst qmd,pdf,$(SLIDE_QMD_FILES))
+SLIDE_HTML_FILES := $(SLIDE_QMD_FILES:.qmd=.html)
+SLIDE_PDF_FILES := $(SLIDE_QMD_FILES:.qmd=.pdf)
+SLIDE_STYLES := $(wildcard static/slides/*.scss)
 
-.PHONY: clean push build all pdf
+.PHONY: build all check html pdf open clean push
 
-build: $(SLIDE_HTML_FILES) $(SLIDE_PDF_FILES)
-	hugo
-	rm -rf docs/slides/prev
+build: html pdf
+	hugo --cleanDestinationDir
 
-all: pdf build
+all: build
+
+check:
+	hugo --renderToMemory --noBuildLock
 
 html: $(SLIDE_HTML_FILES)
-	echo $(SLIDE_HTML_FILES)
 
 pdf: $(SLIDE_PDF_FILES)
-	echo $(SLIDE_PDF_FILES)
 
 open: build
-	open docs/index.html
+	open public/index.html
 
 clean:
-	rm -rf docs/
-	rm -f static/slides/*.html
-	rm -f static/slides/*.pdf
+	rm -rf public/
+	rm -f $(SLIDE_HTML_FILES) $(SLIDE_PDF_FILES)
 
-static/slides/%.html: static/slides/%.qmd
+static/slides/%.html: static/slides/%.qmd $(SLIDE_STYLES)
 	uv run quarto render $<
-	
+
 static/slides/%.pdf: static/slides/%.html
 	Rscript -e "renderthis::to_pdf('$<')"
 

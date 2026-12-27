@@ -1,0 +1,18 @@
+<table class="homework-table">
+  {{ with .caption }}<caption>{{ . }}</caption>{{ end }}
+  <thead>
+    <tr>
+      {{ range .columns }}<th scope="col">{{ . }}</th>{{ end }}
+    </tr>
+  </thead>
+  <tbody>
+    {{ range hugo.Data.assessments.homework }}
+      <tr>
+        <th scope="row">{{ .id }}{{ with .topic }} · {{ . }}{{ end }}</th>
+        <td><time datetime="{{ .release }}">{{ dateFormat $.homework_date_format .release }}</time></td>
+        <td><time datetime="{{ .due }}">{{ dateFormat $.homework_date_format .due }}</time></td>
+        <td>{{ delimit .labs ", " }}</td>
+      </tr>
+    {{ end }}
+  </tbody>
+</table>

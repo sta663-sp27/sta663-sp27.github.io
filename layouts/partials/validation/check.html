@@ -1,0 +1,76 @@
+{{- $data := hugo.Data -}}
+{{- if not (findRE "[0-9]+" ($data.course.code | default "")) -}}
+  {{- errorf "data/course.yaml: code must include a course number" -}}
+{{- end -}}
+{{- if not $data.course.semester }}{{ errorf "data/course.yaml: missing semester" }}{{ end -}}
+{{- if not $data.syllabus.graduate_minimum }}{{ errorf "data/syllabus.yaml: missing graduate_minimum" }}{{ end -}}
+
+{{- $schedule := $data.schedule -}}
+{{- partial "validation/date.html" (dict "field" "data/schedule.yaml: startdate" "date" $schedule.startdate) -}}
+{{- if not $schedule.dateFormat }}{{ errorf "data/schedule.yaml: missing dateFormat" }}{{ end -}}
+{{- if not $schedule.schedule }}{{ errorf "data/schedule.yaml: missing schedule entries" }}{{ end -}}
+{{- $labs := 0 -}}
+{{- range $i, $entry := $schedule.schedule -}}
+  {{- if or (not (findRE "^(0|[1-9][0-9]*)$" (printf "%v" .week))) (not (findRE "^[0-6]$" (printf "%v" .day))) -}}
+    {{- errorf "data/schedule.yaml: entry %d needs a nonnegative week and a day from 0 to 6" (add $i 1) -}}
+  {{- end -}}
+  {{- if .lab }}{{ $labs = add $labs 1 }}{{ end -}}
+{{- end -}}
+
+{{- $assessments := $data.assessments -}}
+{{- if and $assessments.homework (not $assessments.homework_due_time) -}}
+  {{- errorf "data/assessments.yaml: missing homework_due_time" -}}
+{{- end -}}
+{{- $ids := slice -}}
+{{- range $i, $hw := $assessments.homework -}}
+  {{- range slice "id" "color" "track" "exam" "labs" "release" "due" -}}
+    {{- if not (isset $hw .) }}{{ errorf "data/assessments.yaml: homework entry %d missing %s" (add $i 1) . }}{{ end -}}
+  {{- end -}}
+  {{- if not .id }}{{ errorf "data/assessments.yaml: homework entry %d needs an ID" (add $i 1) }}{{ end -}}
+  {{- if in $ids .id }}{{ errorf "data/assessments.yaml: duplicate homework ID %s" .id }}{{ end -}}
+  {{- $ids = $ids | append .id -}}
+  {{- if not (findRE "^#[0-9a-fA-F]{6}$" (.color | default "")) -}}
+    {{- errorf "data/assessments.yaml: %s needs a six-digit hex color" .id -}}
+  {{- end -}}
+  {{- if not (findRE "^[1-9][0-9]*$" (printf "%v" .track)) -}}
+    {{- errorf "data/assessments.yaml: %s needs a positive track number" .id -}}
+  {{- end -}}
+  {{- if or (not (findRE "^[1-9][0-9]*$" (printf "%v" .exam))) (gt (int .exam) (len $assessments.exams)) -}}
+    {{- errorf "data/assessments.yaml: %s references missing exam %v" .id .exam -}}
+  {{- end -}}
+  {{- if not (reflect.IsSlice .labs) }}{{ errorf "data/assessments.yaml: %s needs a labs list" .id }}{{ end -}}
+  {{- range .labs -}}
+    {{- if or (not (in (seq $labs) .)) (lt (int .) 1) -}}
+      {{- errorf "data/assessments.yaml: %s references missing lab %v (%d labs scheduled)" $hw.id . $labs -}}
+    {{- end -}}
+  {{- end -}}
+  {{- range slice "release" "due" -}}
+    {{- partial "validation/date.html" (dict "field" (printf "data/assessments.yaml: %s %s" $hw.id .) "date" (index $hw .)) -}}
+  {{- end -}}
+{{- end -}}
+{{- range $schedule.schedule -}}
+  {{- $entry := . -}}
+  {{- range .homework -}}
+    {{- if not (in $ids .) }}{{ errorf "data/schedule.yaml: unknown homework %s at week %v, day %v" . $entry.week $entry.day }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $examWeight := partial "validation/exam-weight.html" $assessments.exams -}}
+{{- range $i, $exam := $assessments.exams -}}
+  {{- if not .name }}{{ errorf "data/assessments.yaml: exam %d missing name" (add $i 1) }}{{ end -}}
+  {{- partial "validation/date.html" (dict "field" (printf "data/assessments.yaml: exam %d" (add $i 1)) "date" .date) -}}
+{{- end -}}
+{{- $total := 0.0 -}}
+{{- range $data.syllabus.assignments -}}
+  {{- if not (and .name .type) }}{{ errorf "data/syllabus.yaml: each assessment needs a name and type" }}{{ end -}}
+  {{- if and (eq .value_from "exams") (not .value) -}}
+    {{- $total = add $total $examWeight -}}
+  {{- else if and (not .value_from) (findRE "^[0-9]+([.][0-9]+)?%$" (printf "%v" .value)) -}}
+    {{- $total = add $total (float (strings.TrimSuffix "%" .value)) -}}
+  {{- else -}}
+    {{- errorf "data/syllabus.yaml: %s needs a percentage value or value_from: exams" .name -}}
+  {{- end -}}
+{{- end -}}
+{{- if gt (math.Abs (sub $total 100.0)) 0.000001 -}}
+  {{- errorf "Assessment weights total %g%% instead of 100%%. Check data/syllabus.yaml and data/assessments.yaml" $total -}}
+{{- end -}}

@@ -3,7 +3,12 @@
    ========================================================================== */
 
 .schedule-tbl {
-  padding: 20px;
+  --schedule-icon-width: 1.8rem;
+  --schedule-icon-inset: 1px;
+  --schedule-group-gap: 8px;
+  position: relative;
+  overflow-x: auto;
+  padding: calc(2 * var(--space));
   background: #fff;
   border: 1px solid #ccc;
   border-radius: 4px;
@@ -17,8 +22,13 @@
   background: #fff;
 }
 
-.schedule-tbl tbody tr:nth-child(2n+2) {
-  background: #f6f6f6;
+.schedule-tbl tbody tr.new-week {
+  border-top: 1px solid #aebed5;
+}
+
+.schedule-tbl tbody tr.exam-row {
+  color: var(--navy);
+  background: #fcf7e5;
 }
 
 .schedule-tbl tbody tr:hover {
@@ -28,11 +38,11 @@
 .schedule-tbl td,
 .schedule-tbl th {
   position: relative;
-  padding: 10px 10px;
+  padding: var(--space);
   font-size: 1em;
   line-height: 1em;
   text-align: left;
-  border-bottom: 1px solid #e7e7e7;
+  border-bottom: 1px solid var(--line);
 }
 
 .schedule-tbl th {
@@ -47,32 +57,44 @@
 }
 
 
+.schedule-tbl th:first-child,
+.schedule-tbl .schedule-week {
+  text-align: center;
+}
+
 .schedule-tbl .schedule-week {
   white-space: nowrap;
   font-size: 0.8em;
-  text-align: center;
 }
 
 
 .schedule-tbl .schedule-date {
-  white-space: nowrap;
   font-size: 0.8em;
 }
 
-.schedule-tbl .schedule-slides {
-  white-space: nowrap;
+.schedule-tbl .schedule-slide {
   font-size: 1em;
 }
 
 .schedule-tbl .schedule-title {
-/*  white-space: nowrap;*/
+  min-width: 13rem;
 }
   
+.schedule-tbl .schedule-readings {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 56rem) {
+  .schedule-tbl th.schedule-readings {
+    width: 25%;
+  }
+}
+
 .schedule-tbl .schedule-readings ul {
+  list-style: none;
   padding: 0;
-  padding-left: 15px;
   margin: 0;
-  text-indent: -0.4em;
   font-size: 0.8em;
   line-height: 1.3em;
 }
@@ -84,4 +106,284 @@
 
 .schedule-tbl .schedule-notes {
   font-size: 0.8em;
+}
+
+.schedule-tbl .schedule-slide {
+  width: var(--schedule-icon-width);
+  padding-inline: var(--schedule-icon-inset);
+  text-align: center;
+}
+
+.schedule-tbl :is(.schedule-date-heading, .schedule-date) {
+  width: 1%;
+  padding-inline-end: var(--schedule-group-gap);
+  white-space: nowrap;
+}
+
+.schedule-tbl :is(.schedule-lecture-heading, .schedule-title) {
+  padding-inline-start: var(--schedule-group-gap);
+}
+
+@media screen and (max-width: 46rem) {
+  .schedule-tbl {
+    padding: 8px;
+  }
+
+  .schedule-tbl td,
+  .schedule-tbl th {
+    padding-inline: 5px;
+  }
+}
+
+.hw-symbols, .hw-symbols > span {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+}
+
+.hw-symbols {
+  --hw: var(--navy);
+  flex-wrap: wrap;
+  margin-bottom: .85rem;
+  color: var(--ink);
+  font-size: .82rem;
+  column-gap: 1.25rem;
+}
+
+.schedule-tbl .hw-lane {
+  width: 24px;
+  min-width: 24px;
+  padding: 0;
+}
+
+.hw-track {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: help;
+  scroll-margin-block: 7rem;
+}
+
+.hw-track button {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: inherit;
+  scroll-margin-block: 7rem;
+}
+
+.hw-track button:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: -2px;
+}
+
+.hw-line {
+  position: absolute;
+  height: calc(50% + 1px);
+  border-left: 4px solid var(--hw);
+  border-color: color-mix(in srgb, var(--hw) 82%, black);
+}
+
+.hw-line.above { bottom: 50%; }
+.hw-line.below { top: 50%; }
+.hw-line.dashed { border-left-width: 2px; border-left-style: dashed; }
+
+.hw-mark {
+  display: inline-block;
+  position: relative;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--hw);
+  z-index: 1;
+  outline: 1px solid color-mix(in srgb, var(--hw) 75%, black);
+  outline-offset: -1px;
+}
+
+.hw-assigned, .hw-due {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+}
+
+.hw-assigned { transform: rotate(45deg); }
+.hw-class { box-shadow: 0 0 0 2px white; }
+.hw-exam { box-shadow: 0 0 0 3px white, 0 0 0 5px var(--hw); }
+
+.hw-badge {
+  display: inline-block;
+  border-left: 4px solid var(--hw);
+  border-color: color-mix(in srgb, var(--hw) 82%, black);
+  background: #f0f3f8;
+  font-weight: bold;
+  font-size: .8rem;
+  padding: .15rem .4rem;
+  margin-left: .4rem;
+}
+
+.hw-tip {
+  box-sizing: border-box;
+  position: fixed;
+  z-index: 10;
+  width: min(22rem, 100vw - 20px);
+  max-height: calc(100vh - 20px);
+  overflow: auto;
+  border: 1px solid #d5deeb;
+  border-top: 5px solid var(--hw);
+  border-radius: 8px;
+  box-shadow: 0 6px 26px #14284929;
+  padding: 1rem;
+  background: white;
+  color: var(--ink);
+  font-size: .88rem;
+  line-height: 1.4;
+}
+
+.hw-tip > div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.hw-tip dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .25rem 1rem;
+  margin: .6rem 0 0;
+}
+
+.hw-tip dt { font-weight: bold; }
+.hw-tip dd { margin: 0; }
+
+@media screen and (max-width: 46rem) {
+  .schedule-tbl { --schedule-icon-width: 1.2rem; }
+  .schedule-tbl .schedule-title { min-width: 9rem; }
+  .homework-table { display: block; overflow-x: auto; }
+}
+
+.schedule-slide svg {
+  display: inline-block;
+  vertical-align: middle;
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.schedule-slide a { display: inline-grid; place-items: center; min-width: 24px; min-height: 24px; color: var(--link); }
+.schedule-slide a:hover { color: var(--navy); }
+.schedule-slide .unavailable { color: #818c9a; }
+
+.mobile-week { display: none; }
+
+.hw-track.highlight {
+  background: color-mix(in srgb, var(--hw) 12%, transparent);
+}
+
+.hw-track.highlight .hw-line { border-width: 6px; }
+.hw-track.highlight .hw-line.dashed { border-width: 3px; }
+
+.schedule-tbl tbody tr.related-class {
+  background-color: color-mix(in srgb, var(--related) 9%, white);
+}
+
+@media screen and (max-width: 36rem) {
+  .schedule-tbl { padding: 4px; }
+
+  .schedule-tbl :is(table, thead, tbody) { display: block; }
+
+  /* Each track spans the title, slide links and readings for the day. */
+  .schedule-tbl tr {
+    display: grid;
+    grid-template-columns: 5.1rem repeat(var(--tracks), 24px) repeat(3, 30px) minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .schedule-tbl .no-tracks tr {
+    grid-template-columns: 5.1rem repeat(3, 30px) minmax(0, 1fr);
+  }
+
+  .schedule-tbl tr > :is(td, th) { border: 0; }
+  .schedule-tbl :is(.schedule-week, .schedule-week-heading, th.schedule-slide, th.schedule-readings) {
+    display: none;
+  }
+
+  .schedule-tbl :is(.schedule-date-heading, .schedule-date, .hw-lane) {
+    grid-row: 1 / 4;
+  }
+
+  .schedule-tbl :is(.schedule-date-heading, .schedule-date) {
+    grid-column: 1;
+    align-self: center;
+    width: auto;
+    white-space: nowrap;
+    padding-inline: 3px;
+  }
+
+  .mobile-week {
+    display: block;
+    font-size: .72rem;
+    font-weight: bold;
+    color: #536079;
+  }
+
+  .schedule-tbl :is(.schedule-lecture-heading, .schedule-title, .schedule-readings) {
+    grid-column: -5 / -1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .schedule-tbl :is(.schedule-lecture-heading, .schedule-title) {
+    grid-row: 1;
+    padding: 10px 4px 10px 8px;
+  }
+
+  .schedule-tbl .schedule-title:has(~ .schedule-readings ul),
+  .schedule-tbl tr:has(.schedule-slide svg) .schedule-title {
+    padding-bottom: 3px;
+  }
+
+  .schedule-tbl td.schedule-slide {
+    grid-row: 2;
+    grid-column: var(--column);
+    width: auto;
+    padding: 0;
+  }
+
+  .schedule-slide :is(a, .unavailable) {
+    display: grid;
+    place-items: center;
+    height: 30px;
+    margin-bottom: 4px;
+  }
+
+  .schedule-tbl td.schedule-readings {
+    grid-row: 3;
+    padding: 0 4px 0 8px;
+  }
+
+  .schedule-tbl .schedule-readings ul { margin-bottom: 8px; font-size: .85rem; }
+  .schedule-tbl .hw-badge { margin: 4px 4px 0 0; }
+  .schedule-tbl .exam-row strong { display: block; }
+}
+
+@media (forced-colors: active) {
+  .hw-mark { background: CanvasText; forced-color-adjust: none; }
+  .hw-exam { outline: 2px solid CanvasText; outline-offset: 3px; }
+  .hw-line { border-color: CanvasText; }
+  .hw-track.highlight { outline: 1px solid Highlight; }
+  .hw-track button { forced-color-adjust: none; }
+  .hw-track button:focus-visible { outline-color: Highlight; }
 }

@@ -1,0 +1,15 @@
+{{ range hugo.Data.course.contact }}
+  <p>{{ .name }}{{ with .email }} · <a href="mailto:{{ . }}">{{ . }}</a>{{ end }}</p>
+  {{ with .hours }}
+    <p>{{ $.office_hours }}</p>
+    <ul>
+      {{ range . }}
+        <li>{{ .day }} {{ .time }}{{ with .loc }} · {{ . }}{{ end }}</li>
+      {{ end }}
+    </ul>
+  {{ else }}
+    {{ with default $.hours_placeholder .hours_note }}
+      <p>{{ $.office_hours }}: {{ . }}</p>
+    {{ end }}
+  {{ end }}
+{{ end }}

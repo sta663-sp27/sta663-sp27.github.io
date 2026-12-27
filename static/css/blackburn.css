@@ -1,15 +1,61 @@
-#main {
-  padding-top: 4em;
+:root {
+  --navy: #012169;
+  --link: #00539b;
+  --ink: #34445e;
+  --line: #dce2ea;
+  --space: .625rem;
+  --gutter: clamp(.5rem, 3vw, 2rem);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.15;
 }
 
-body {
-    color: #555;
+body { margin: 0; color: #484848; }
+button { font: inherit; }
+table { border-spacing: 0; }
+th { text-align: left; }
+:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+#main:focus { outline: none; }
+
+.skip-link {
+  position: fixed;
+  top: var(--space);
+  left: var(--space);
+  z-index: 12;
+  padding: var(--space);
+  background: white;
+  transform: translateY(-160%);
 }
+.skip-link:focus { transform: none; }
+
+@media screen {
+  .accessible-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 54.01rem) {
+  #main {
+    padding-top: 4em;
+  }
+}
+
+@media (max-width: 54rem) {
+  #schedule {
+    padding-top: 0;
+  }
+}
+
 
 /* =============================================================================
    Section stuff
    ========================================================================== */
-header {
+footer {
+  text-align: center;
   padding-bottom: 1em;
 }
 
@@ -17,8 +63,12 @@ section {
   padding-top: 2em;
 }
 
-section p {
+section p,
+.homework-table {
   font-size: 0.9em;
+}
+
+section p {
   line-height: 1.2em;
   padding: 0em 0em 0em 1em;
 }
@@ -33,79 +83,73 @@ section li {
   padding-bottom: 0.3em;
 }
 
-section h4 {
+section h3 {
+  font-size: 1em;
   margin: 1.5em 0em 0em 0em;
 }
 
-.active {
-  color: #262626;
+.homework-table,
+.assessment-table {
+  border-collapse: collapse;
+  margin: 0.75em 0;
 }
 
-.inactive {
-  color: #E5E5E5
+.homework-table {
+  margin-inline-start: 1em;
 }
 
-.youtube {
-  color: #ED3324;
+.homework-table tr > :first-child {
+  padding-inline-start: 0;
 }
 
+.homework-table caption {
+  padding-bottom: 0.4em;
+  text-align: left;
+}
 
-.pure-img-responsive {
-    max-width: 100%;
-    height: auto;
+:is(.homework-table, .assessment-table) :is(th, td) {
+  border-bottom: 1px solid var(--line);
+  padding: 0.4em 0.75em;
+  text-align: left;
+  vertical-align: top;
+}
+
+:is(.homework-table, .assessment-table) th[scope="row"] {
+  font-weight: normal;
+}
+
+.homework-table time {
+  white-space: nowrap;
+}
+
+.assessment-table {
+  width: min(100%, 30rem);
+}
+
+.assessment-table :is(th, td):last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 25rem) {
+  .assessment-table :is(th, td) {
+    padding-inline: .3rem;
+    font-size: .9rem;
+  }
 }
 
 .content {
     margin: 0 auto;
-    padding: 0 2em;
-    max-width: 1000px;
+    padding-inline: var(--gutter);
+    max-width: 80rem;
     margin-bottom: 50px;
     line-height: 1.6em;
 }
 
-.header {
-     margin: 0;
-     text-align: left;
-     padding: 0.5em 2em 0;
-     border-bottom: 1px solid #eee;
- }
-
-.header h1 {
-    margin: 0.2em 0;
-    font-size: 3em;
-    font-weight: 300;
+.content section:not(.schedule) {
+  max-width: 62.5rem;
 }
 
-.header h2 {
-    font-weight: 300;
-    color: #ccc;
-    padding: 0;
-    margin-top: 0;
-}
-
-.content-subhead {
-    margin: 50px 0 20px 0;
-    font-weight: 300;
-    color: #888;
-}
-
-
-.header {
-  font-family: "Raleway", Helvetica, Arial, sans-serif;
-  font-weight: bold;
-  font-size: 0.75em;
-}
-
-a {
-  color: #0680CD; 
-  text-decoration: none;
-}
-
-a:visited {
-  color: #0680CD;
-}
-
-i {
-  display: inline-block;
-  margin-right: 0.2em;
-}
+a { color: var(--link); text-decoration: none; }
+main a { text-decoration: underline; text-underline-offset: .15em; }
+main a:hover { color: var(--navy); }

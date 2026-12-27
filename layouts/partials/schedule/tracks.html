@@ -1,0 +1,28 @@
+{{- $row := .row -}}
+{{- $date := $row.date -}}
+{{- range seq .model.width -}}
+  {{- $track := dict -}}
+  {{- range where $.model.tracks "lane" . -}}
+    {{- if and (le .first $date) (ge .last $date) }}{{ $track = . }}{{ end -}}
+  {{- end -}}
+  {{- with $track -}}
+    {{- $marker := "" -}}
+    {{- if and .assessment (eq $date .assessment.date) }}{{ $marker = "exam" }}
+    {{- else if eq $date .release }}{{ $marker = "assigned" }}
+    {{- else if eq $date .due }}{{ $marker = "due" }}
+    {{- else if in $row.related .id }}{{ $marker = "class" }}{{ end -}}
+    <td class="hw-lane" style="--hw: {{ .color }}">
+      <div class="hw-track" data-track="details-{{ .id }}" {{ if in $row.related .id }}data-related{{ end }}
+           {{ if eq $date .release }}id="release-{{ .id }}"{{ end }}>
+        {{ if eq $date .first }}
+          <button type="button" aria-label="Show {{ .id }} details" aria-describedby="details-{{ .id }}"></button>
+        {{ end }}
+        {{ if ne .first $date }}<span class="hw-line above{{ if or (le $date .release) (gt $date .due) }} dashed{{ end }}"></span>{{ end }}
+        {{ with $marker }}<span class="hw-mark hw-{{ . }}"></span>{{ end }}
+        {{ if ne .last $date }}<span class="hw-line below{{ if or (lt $date .release) (ge $date .due) }} dashed{{ end }}"></span>{{ end }}
+      </div>
+    </td>
+  {{- else -}}
+    <td class="hw-lane"></td>
+  {{- end -}}
+{{- end -}}
